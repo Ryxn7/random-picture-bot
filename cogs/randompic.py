@@ -87,6 +87,11 @@ class randompic(commands.Cog):
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
+        
+        print("Pictures.json was updated.")
+        
+
+        ctx.send(f"{np[0]} was added to the Bot's database.")
     
     # Command for images from pictures.json
     @commands.command(aliases=["p"])

@@ -49,7 +49,9 @@ class General(commands.Cog):
 
         embed.add_field(
             name = "Bot Invite Link",
-            value = "`b.invite` > Returns the bot's invite link"
+            value = "`b.invite` > Returns the bot's invite link" \
+                    "\nAliases: `b.i`",
+            inline = False
         )
         
         image = "https://img.freepik.com/premium-vector/sakura-flowers-background-cherry-blossom-isolated-white-background_38668-274.jpg?w=996"
@@ -82,14 +84,39 @@ class General(commands.Cog):
 
         embed.add_field(
             name = "`b.help`",
-            value = "> Returns the help message",
+            value = "> Returns the help prompt" \
+                    "\n> **Aliases:** `b.h`",
             inline = False
         )
 
         embed.add_field(
-            name = "`b.randompic'",
-            value = "> Returns the requested picture"
+            name = "`b.randompic (pic_req)'",
+            value = "> Returns the requested picture" \
+                    "\n> **Aliases:** `b.randpic`, `b.rp`",
+            inline = False
         )
+
+        embed.add_field(
+            name = "`b.add (pic_name) (link)`",
+            value = "> Use this command to add pictures to the bot's online database!" \
+                    "\n> **Aliases:** `b.a`",
+            inline = False
+        )
+
+        embed.add_field(
+            name = "`b.picture (pic_name)`",
+            value = "> Returns the requested picture from the bot's online database!" \
+                    "\n> **Aliases:** `b.p`",
+            inline = False
+        )
+        embed.add_field(
+            name = "`b.invite`",
+            value = "> Returns the invite link for Random Picture Bot!" \
+                    "\n> **Aliases:** `b.i`",
+            inline = False
+        )
+
+        await ctx.send(embed=embed)
             
 
 def setup(client):
