@@ -53,14 +53,14 @@ class General(commands.Cog):
             value = "b.randompic dog" \
                     "\nb.randpic dog" \
                     "\nb.rp dog",
-            inline = True
+            inline = False
         )
 
         embed.add_field(
             name = "Other Commands:",
             value = "`b.help` or `b.h` > Sends this message." \
                     "\n`b.invite` > Sends the invite link for Random Picture Bot!",
-            inline = True
+            inline = False
         )
 
         invite_link = database["invite_link"]

@@ -22,9 +22,6 @@ class randompic(commands.Cog):
     async def randompic(self, ctx, *word):
 
 
-        print(word)
-
-
         word = list(word)
 
         name = " ".join(word)
