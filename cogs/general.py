@@ -90,7 +90,7 @@ class General(commands.Cog):
         )
 
         embed.add_field(
-            name = "`b.randompic (pic_req)'",
+            name = "`b.randompic (pic_req)`",
             value = "> Returns the requested picture" \
                     "\n> **Aliases:** `b.randpic`, `b.rp`",
             inline = False
