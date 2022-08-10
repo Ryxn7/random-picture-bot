@@ -13,11 +13,14 @@ with open('data/database.json') as d:
 with open('data/pictures.json') as f:
     pictures = json.load(f)
 
+
 class randompic(commands.Cog):
+
 
     def __init__(self, client):
         self.client = client
     
+    #Command to request images from Unsplash API
     @commands.command(aliases=['randpic', 'rp'])
     async def randompic(self, ctx, *word):
 
@@ -32,21 +35,8 @@ class randompic(commands.Cog):
 
 
         if data["total_pages"] == 0:
-            await ctx.send(f"There are no pictures for {name} on Unsplash")
-
-        
-        # if name in pictures:
-
-        #     photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
-        #     embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x4ADEDE)
-
-        #     embed.add_field(
-        #         name = "Description",
-        #         value = f'**Photo of:** {name}',
-        #         inline = False
-        #     )
-
-        #     await ctx.send(photo)
+            await ctx.send(f"There are no pictures for {name} on Unsplash :/" \
+                            "\nUse `b.add` to add pictures to the bots online database!")
 
         else:
             ok = random.randint(0, 9)
@@ -75,7 +65,7 @@ class randompic(commands.Cog):
 
             await ctx.send(embed=embed)
     
-
+    #Command to add images to pictures.json if none are found on Unsplash API
     @commands.command(aliases=['a'])
     async def add(self, ctx, *np,):
 
@@ -97,6 +87,34 @@ class randompic(commands.Cog):
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
+    
+    # Command for images from pictures.json
+    @commands.command(aliases=["p"])
+    async def picture(self, ctx, *word):
+
+        embed=discord.Embed(
+            title="",
+            color=0xFFC0CB
+        )
+
+        #Return the requested image from pictures.json
+
+        # if name in pictures:
+
+        #     photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
+        #     embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x4ADEDE)
+
+        #     embed.add_field(
+        #         name = "Description",
+        #         value = f'**Photo of:** {name}',
+        #         inline = False
+        #     )
+
+        #     await ctx.send(photo)
+
+
+        await ctx.send(embed=embed)
+
 
 def setup(client):
     client.add_cog(randompic(client))

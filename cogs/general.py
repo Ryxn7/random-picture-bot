@@ -15,7 +15,7 @@ class General(commands.Cog):
     @commands.Cog.listener()
     async def on_ready(self):
         invite_link = database["invite_link"]
-        activity = discord.Game(name=f"b.help | {invite_link}")
+        activity = discord.Game(name = f"b.help | {invite_link}")
         await self.client.change_presence(status=discord.Status.online, activity=activity)
         logger.info("Random Pic Bot is ready.")
 
@@ -29,7 +29,7 @@ class General(commands.Cog):
     async def help(self, ctx):
 
         embed = discord.Embed(
-            title="How to use Random Pic Bot",
+            title="Random Pic Bot | Help",
             color=0x40826D
             )
 
@@ -41,31 +41,23 @@ class General(commands.Cog):
         )
 
         embed.add_field(
-            name = "Command: `b.randompic (pic_name)",
-            value = "Enter what you would like a picture of after the command." \
-                    "This can be anything from your favorite animals to any place in the world." \
-                    "\nAliases: `b.randpic`, `b.rp`",
+            name = "Commands List",
+            value = "`b.commands` > Returns the list of Random Pictures Bot's commands!" \
+                    "\nAliases: `b.command`, `b.c`",
             inline = False
         )
 
         embed.add_field(
-            name = "Example Commands:",
-            value = "b.randompic dog" \
-                    "\nb.randpic dog" \
-                    "\nb.rp dog",
-            inline = False
+            name = "Bot Invite Link",
+            value = "`b.invite` > Returns the bot's invite link"
         )
-
-        embed.add_field(
-            name = "Other Commands:",
-            value = "`b.help` or `b.h` > Sends this message." \
-                    "\n`b.invite` > Sends the invite link for Random Picture Bot!",
-            inline = False
+        
+        image = "https://img.freepik.com/premium-vector/sakura-flowers-background-cherry-blossom-isolated-white-background_38668-274.jpg?w=996"
+        embed.set_thumbnail(
+            url=image
         )
-
-        invite_link = database["invite_link"]
         embed.set_footer(
-            text=f"Invite the Random Picture Bot using this link! > {invite_link}"
+            text="By Ryxn <3"
             )
 
         await ctx.send(embed=embed)
@@ -73,11 +65,32 @@ class General(commands.Cog):
 
     @commands.command(aliases=['i'])
     async def invite(self, ctx):
+
         invite_link = database["invite_link"]
         message = "Invite Random Picture Bot to your own server using this link!" \
-                  f"\n{invite_link}"
+                  f"\n> {invite_link}"
+                  
         await ctx.send(message)
 
+    @commands.command(aliases=['command', 'c'])
+    async def commands(self, ctx):
+
+        embed = discord.Embed(
+            title="Commands List",
+            color=0x30D5C8
+            )
+
+        embed.add_field(
+            name = "`b.help`",
+            value = "> Returns the help message",
+            inline = False
+        )
+
+        embed.add_field(
+            name = "`b.randompic'",
+            value = "> Returns the requested picture"
+        )
+            
 
 def setup(client):
     client.add_cog(General(client))
