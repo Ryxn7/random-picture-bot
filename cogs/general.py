@@ -30,7 +30,7 @@ class General(commands.Cog):
 
         embed = discord.Embed(
             title="Random Pic Bot | Help",
-            color=0x40826D
+            color=0x7FFFD4
             )
 
         embed.add_field(
@@ -79,7 +79,7 @@ class General(commands.Cog):
 
         embed = discord.Embed(
             title="Commands List",
-            color=0x30D5C8
+            color=0x40E0D0
             )
 
         embed.add_field(
