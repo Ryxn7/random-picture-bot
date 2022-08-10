@@ -27,9 +27,8 @@ class randompic(commands.Cog):
 
         word = list(word)
 
-        name = "%20".join(word)
-
-        print(name)
+        name = " ".join(word)
+        title = "%20".join(word)
 
 
         if name in pictures:
@@ -46,7 +45,7 @@ class randompic(commands.Cog):
             await ctx.send(photo)
 
         else:
-            link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={name}&page=0"
+            link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={title}&page=0"
             data = requests.get(link).json()
 
 
