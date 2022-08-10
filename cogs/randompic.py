@@ -30,25 +30,28 @@ class randompic(commands.Cog):
         name = " ".join(word)
         title = "%20".join(word)
 
+        link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={title}&page=0"
+        data = requests.get(link).json()
 
-        if name in pictures:
 
-            photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
-            embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x4ADEDE)
+        if data["total_pages"] == 0:
+            await ctx.send(f"There are no pictures for {name} on Unsplash")
 
-            embed.add_field(
-                name = "Description",
-                value = f'**Photo of:** {name}',
-                inline = False
-            )
+        
+        # if name in pictures:
 
-            await ctx.send(photo)
+        #     photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
+        #     embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x4ADEDE)
+
+        #     embed.add_field(
+        #         name = "Description",
+        #         value = f'**Photo of:** {name}',
+        #         inline = False
+        #     )
+
+        #     await ctx.send(photo)
 
         else:
-            link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={title}&page=0"
-            data = requests.get(link).json()
-
-
             ok = random.randint(0, 9)
 
             photo = data["results"][ok]["urls"]["regular"]
@@ -89,11 +92,14 @@ class randompic(commands.Cog):
         data = requests.get(unsplash_link).json()
 
         if data["total_pages"] == 0:
-            if np[0] not in pictures.keys():
+            if np[0] not in pictures:
                 pictures[np[0]] = []
                 print(pictures[np[0]])
-                pictures[np[0]].append(np[1])
+            pictures[np[0]].append(np[1])
 
+
+        with open('data/pictures.json', 'w') as f:
+            json.dump(pictures,f,indent=4)
 
 def setup(client):
     client.add_cog(randompic(client))
