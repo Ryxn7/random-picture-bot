@@ -84,14 +84,14 @@ class General(commands.Cog):
 
         embed.add_field(
             name = "`b.help`",
-            value = "> Returns the help prompt" \
+            value = "> Returns the help prompt." \
                     "\n> **Aliases:** `b.h`",
             inline = False
         )
 
         embed.add_field(
             name = "`b.randompic (pic_req)`",
-            value = "> Returns the requested picture" \
+            value = "> Returns the a random picture of your request!" \
                     "\n> **Aliases:** `b.randpic`, `b.rp`",
             inline = False
         )
@@ -104,8 +104,8 @@ class General(commands.Cog):
         )
 
         embed.add_field(
-            name = "`b.list)`",
-            value = "> Use this command to view the list of pictures on the bot's online database!" \
+            name = "`b.list`",
+            value = "> Returns the list of pictures on the bot's online database!" \
                     "\n> **Aliases:** `b.l`",
             inline = False
         )

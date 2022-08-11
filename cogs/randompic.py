@@ -69,37 +69,35 @@ class randompic(commands.Cog):
         np = list(np)
         print(np)
 
-        new_np = np[-1]
+        new_np = np[:-1]
+        print(new_np)
+
         desc = " ".join(new_np).lower()
+        print(desc)
 
         unsplash_link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={desc}&page=0"
 
-        print(unsplash_link)
-
         data = requests.get(unsplash_link).json()
-
 
         if data["total_pages"] == 0:
             if desc not in pictures:
                 pictures[desc] = []
-                print(pictures[desc])
             pictures[desc].append(np[-1])
 
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
         
-        print("Pictures.json was updated.")
-        
+        print("pictures.json was updated.")
 
-        await ctx.send(f"{desc} was added to the Bot's database.")
+        await ctx.send(f"{np[-1]} was added to the Bot's database.")
     
 
     # Command that shows the list of added pictures
     @commands.command(aliases=["l"])
     async def list(self, ctx):
         
-        embed = discord.Embed(title="List of pictures on RPB's API")
+        embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
 
         list_of_pictures = ""
         for picture in pictures:
@@ -110,6 +108,8 @@ class randompic(commands.Cog):
             value = list_of_pictures,
             inline = False
         )
+
+        embed.set_footer(text="Use `b.picture` to access these pictures!")
 
         await ctx.send(embed=embed)
 
