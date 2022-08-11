@@ -64,7 +64,7 @@ class randompic(commands.Cog):
     
     #Command to add images to pictures.json if none are found on Unsplash API
     @commands.command(aliases=['a'])
-    async def add(self, ctx, *np,):
+    async def add(self, ctx, *np):
 
         np = list(np)
         print(np)
@@ -88,7 +88,7 @@ class randompic(commands.Cog):
         print("Pictures.json was updated.")
         
 
-        ctx.send(f"{np[0]} was added to the Bot's database.")
+        await ctx.send(f"{np[0]} was added to the Bot's database.")
     
     # Command for images from pictures.json
     @commands.command(aliases=["p"])
@@ -99,20 +99,24 @@ class randompic(commands.Cog):
             color=0xFFC0CB
         )
 
+        word = list(word)
+
+        name = " ".join(word)
+
         #Return the requested image from pictures.json
 
-        # if name in pictures:
+        if name in pictures:
 
-        #     photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
-        #     embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x4ADEDE)
+            photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
+            embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x5e59eb)
 
-        #     embed.add_field(
-        #         name = "Description",
-        #         value = f'**Photo of:** {name}',
-        #         inline = False
-        #     )
+            embed.add_field(
+                name = "Description",
+                value = f'**Photo of:** {name}',
+                inline = False
+            )
 
-        #     await ctx.send(photo)
+            embed.set_image(url=photo)
 
 
         await ctx.send(embed=embed)
