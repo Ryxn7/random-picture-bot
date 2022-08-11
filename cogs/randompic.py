@@ -24,8 +24,8 @@ class randompic(commands.Cog):
 
         word = list(word)
 
-        name = " ".join(word)
-        title = "%20".join(word)
+        name = " ".join(word).lower()
+        title = "%20".join(word).lower()
 
         link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={title}&page=0"
         data = requests.get(link).json()
@@ -69,17 +69,21 @@ class randompic(commands.Cog):
         np = list(np)
         print(np)
 
-        unsplash_link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={np[0]}&page=0"
+        new_np = np[-1]
+        desc = " ".join(new_np).lower()
+
+        unsplash_link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={desc}&page=0"
 
         print(unsplash_link)
 
         data = requests.get(unsplash_link).json()
 
+
         if data["total_pages"] == 0:
-            if np[0] not in pictures:
-                pictures[np[0]] = []
-                print(pictures[np[0]])
-            pictures[np[0]].append(np[1])
+            if desc not in pictures:
+                pictures[desc] = []
+                print(pictures[desc])
+            pictures[desc].append(np[-1])
 
 
         with open('data/pictures.json', 'w') as f:
@@ -88,7 +92,7 @@ class randompic(commands.Cog):
         print("Pictures.json was updated.")
         
 
-        await ctx.send(f"{np[0]} was added to the Bot's database.")
+        await ctx.send(f"{desc} was added to the Bot's database.")
     
 
     # Command that shows the list of added pictures
@@ -116,7 +120,7 @@ class randompic(commands.Cog):
 
         word = list(word)
 
-        name = " ".join(word)
+        name = " ".join(word).lower()
 
         #Return the requested image from pictures.json
         if name in pictures:
