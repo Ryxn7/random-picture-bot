@@ -104,6 +104,13 @@ class General(commands.Cog):
         )
 
         embed.add_field(
+            name = "`b.list)`",
+            value = "> Use this command to view the list of pictures on the bot's online database!" \
+                    "\n> **Aliases:** `b.l`",
+            inline = False
+        )
+
+        embed.add_field(
             name = "`b.picture (pic_name)`",
             value = "> Returns the requested picture from the bot's online database!" \
                     "\n> **Aliases:** `b.p`",
