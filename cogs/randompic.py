@@ -67,13 +67,10 @@ class randompic(commands.Cog):
     async def add(self, ctx, *np):
 
         np = list(np)
-        print(np)
-
+        pic = np[-1]
         new_np = np[:-1]
-        print(new_np)
-
         desc = " ".join(new_np).lower()
-        print(desc)
+        title = desc.capitalize()
 
         unsplash_link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={desc}&page=0"
 
@@ -82,8 +79,10 @@ class randompic(commands.Cog):
         if data["total_pages"] == 0:
             if desc not in pictures:
                 pictures[desc] = []
-            pictures[desc].append(np[-1])
+            pictures[desc].append(pic)
 
+        else:
+            await ctx.send(f'{title} can be found on Unsplash!')
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
