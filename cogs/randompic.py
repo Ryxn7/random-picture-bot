@@ -1,6 +1,3 @@
-from time import thread_time
-from typing import List
-from unicodedata import name
 import discord
 from discord.ext import commands
 import random
