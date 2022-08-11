@@ -45,7 +45,7 @@ class randompic(commands.Cog):
             invite_link = database["invite_link"]
 
 
-            embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x4ADEDE)
+            embed = discord.Embed(title=f"**{name.title()}**", color=0x4ADEDE)
 
             embed.add_field(
                 name = "Description",
@@ -90,34 +90,43 @@ class randompic(commands.Cog):
 
         await ctx.send(f"{np[0]} was added to the Bot's database.")
     
+
+    # Command that shows the list of added pictures
+    @commands.command(aliases=["l"])
+    async def list(self, ctx):
+        
+        embed = discord.Embed(title="List of pictures on RPB's API")
+
+        list_of_pictures = ""
+        for picture in pictures:
+            list_of_pictures += picture + " \n"
+        
+        embed.add_field(
+            name = "Topics",
+            value = list_of_pictures,
+            inline = False
+        )
+
+        await ctx.send(embed=embed)
+
+
     # Command for images from pictures.json
     @commands.command(aliases=["p"])
     async def picture(self, ctx, *word):
-
-        embed=discord.Embed(
-            title="",
-            color=0xFFC0CB
-        )
 
         word = list(word)
 
         name = " ".join(word)
 
         #Return the requested image from pictures.json
-
         if name in pictures:
 
-            photo = pictures[name][random.randint(0, len(pictures[name] - 1))]
-            embed = discord.Embed(title=f"**{name.capitalize()}**", color=0x5e59eb)
+            photo = pictures[name][random.randint(0, len(pictures[name]) - 1)]
+        
 
-            embed.add_field(
-                name = "Description",
-                value = f'**Photo of:** {name}',
-                inline = False
-            )
+        embed = discord.Embed(title=f"**{name.title()}**", color=0x5e59eb)
 
-            embed.set_image(url=photo)
-
+        embed.set_image(url=photo)
 
         await ctx.send(embed=embed)
 
