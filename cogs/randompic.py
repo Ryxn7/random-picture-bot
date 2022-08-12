@@ -80,16 +80,16 @@ class randompic(commands.Cog):
             if desc not in pictures:
                 pictures[desc] = []
             pictures[desc].append(pic)
+            await ctx.send(f"{np[-1]} was added to the Bot's database.")
 
         else:
-            await ctx.send(f'{title} can be found on Unsplash!')
+            await ctx.send(f'{title} can be found on Unsplash!' \
+                           f"> Use `b.rp` to search for {title}!")
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
         
         print("pictures.json was updated.")
-
-        await ctx.send(f"{np[-1]} was added to the Bot's database.")
     
 
     # Command that shows the list of added pictures
