@@ -91,6 +91,30 @@ class randompic(commands.Cog):
         
         print("pictures.json was updated.")
     
+    @commands.command(aliases=['r'])
+    async def remove(self, ctx, *rp):
+
+        rp = list(rp)
+        pic = rp[-1]
+        del_p = rp[:-1]
+        desc = " ".join(del_p).lower()
+        title = desc.capitalize()
+
+
+        if desc in pictures:
+            pictures[desc].remove(pic)
+            await ctx.send(f"{rp[-1]} was removed from the Bot's database.")
+
+        else:
+            await ctx.send(f"{title} does not exist on the Bot's database)" \
+                           f"> Use `b.l` to get the current list of pictures on the Bot's database!")
+
+
+        with open('data/pictures.json', 'w') as f:
+            json.dump(pictures,f,indent=4)
+        
+        print("pictures.json was updated.")
+    
 
     # Command that shows the list of added pictures
     @commands.command(aliases=["l"])

@@ -55,12 +55,8 @@ class General(commands.Cog):
         )
         
         image = "https://img.freepik.com/premium-vector/sakura-flowers-background-cherry-blossom-isolated-white-background_38668-274.jpg?w=996"
-        embed.set_thumbnail(
-            url=image
-        )
-        embed.set_footer(
-            text="By Ryxn <3"
-            )
+        embed.set_thumbnail(url=image)
+        embed.set_footer(text="By Ryxn <3")
 
         await ctx.send(embed=embed)
     
