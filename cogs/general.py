@@ -100,6 +100,13 @@ class General(commands.Cog):
         )
 
         embed.add_field(
+            name = "`b.remove (pic_name) (link)`",
+            value = "> Use this command to remove a picture from the bot's online database!" \
+                    "\n> **Aliases:** `b.r`",
+            inline = False
+        )
+
+        embed.add_field(
             name = "`b.list`",
             value = "> Returns the list of pictures on the bot's online database!" \
                     "\n> **Aliases:** `b.l`",

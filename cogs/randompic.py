@@ -145,7 +145,7 @@ class randompic(commands.Cog):
 
         name = " ".join(word).lower()
 
-        #Return the requested image from pictures.json
+        # Return the requested image from pictures.json
         if name in pictures:
 
             photo = pictures[name][random.randint(0, len(pictures[name]) - 1)]
