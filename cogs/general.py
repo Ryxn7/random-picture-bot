@@ -1,7 +1,9 @@
 import discord
-from discord.ext import commands
+from discord.ext import commands, tasks
 from loguru import logger
 import json
+import base64
+import aiohttp
 
 with open('data/database.json') as d:
     database = json.load(d)
@@ -17,19 +19,22 @@ class General(commands.Cog):
         invite_link = database["invite_link"]
         activity = discord.Game(name = f"b.help | {invite_link}")
         await self.client.change_presence(status=discord.Status.online, activity=activity)
-        logger.info("Random Pic Bot is ready.")
+        logger.info("Random Picture Bot is ready.")
+
 
     @commands.command()
     async def hi(self, ctx):
         if ctx.author != self.client.get_user(367469641150365702):
             return
-        await ctx.send('Heya!')
+        else:
+            await ctx.send('Heya!')
+
         
     @commands.command(aliases=['h'])
     async def help(self, ctx):
 
         embed = discord.Embed(
-            title="Random Pic Bot | Help",
+            title="Random Picture Bot | Help",
             color=0x7FFFD4
             )
 
@@ -69,6 +74,7 @@ class General(commands.Cog):
                   f"\n> {invite_link}"
                   
         await ctx.send(message)
+
 
     @commands.command(aliases=['command', 'c'])
     async def commands(self, ctx):
@@ -127,7 +133,87 @@ class General(commands.Cog):
         )
 
         await ctx.send(embed=embed)
-            
+
+
+    # @tasks.loop(minutes=120)
+    # async def push(self):
+    #     logger.info('Pushing files to Github...')
+    #     await self.pushdata()
+
+
+    # async def pushdata(self):
+    #     filenames = ["data/pictures.json"]
+    #     for filename in filenames:
+    #         try:
+    #             token = database["github_oath"]
+    #             repo = "Ryxn/Random-Picture-Bot"
+    #             branch = "main"
+    #             url = "https://api.github.com/repos/" + repo + "/contents/" + filename
+
+    #             base64content = base64.b64encode(open(filename, "rb").read())
+
+    #             async with aiohttp.ClientSession() as session:
+    #                 async with session.get(url + '?ref=' + branch, headers={"Authorization": "token " + token}) as data:
+    #                     data = await data.json()
+    #             sha = data['sha']
+
+    #             if base64content.decode('utf-8') + "\n" != data['content']:
+    #                 message = json.dumps(
+    #                     {"message": "Automatic data update.",
+    #                     "branch": branch,
+    #                     "content": base64content.decode("utf-8"),
+    #                     "sha": sha}
+    #                 )
+
+    #                 async with aiohttp.ClientSession() as session:
+    #                     async with session.put(url, data=message,
+    #                                         headers={"Content-Type": "application/json",
+    #                                                     "Authorization": "token " + token}) as resp:
+    #                         print(resp)
+    #             else:
+    #                 print("Nothing to update.")
+    #         except Exception as e:
+    #             logger.exception(e)
+
+
+    # @commands.command()
+    # async def gitPush(self, ctx):
+    #     if ctx.author != self.client.get_user(367469641150365702):
+    #         return
+    #     filenames = ["data/pictures.json"]
+    #     for filename in filenames:
+    #         try:
+    #             token = database["github_oath"]
+    #             repo = "Ryxn/Random-Picture-Bot"
+    #             branch = "main"
+    #             url = "https://api.github.com/repos/" + repo + "/contents/" + filename
+
+    #             base64content = base64.b64encode(open(filename, "rb").read())
+
+    #             async with aiohttp.ClientSession() as session:
+    #                 async with session.get(url + '?ref=' + branch, headers={"Authorization": "token " + token}) as data:
+    #                     data = await data.json()
+    #             sha = data['sha']
+
+    #             if base64content.decode('utf-8') + "\n" != data['content']:
+    #                 message = json.dumps(
+    #                     {"message": "Automatic data update.",
+    #                      "branch": branch,
+    #                      "content": base64content.decode("utf-8"),
+    #                      "sha": sha}
+    #                 )
+
+    #                 async with aiohttp.ClientSession() as session:
+    #                     async with session.put(url, data=message,
+    #                                            headers={"Content-Type": "application/json",
+    #                                                     "Authorization": "token " + token}) as resp:
+    #                         print(resp)   
+    #             else:
+    #                 print("Nothing to update.")
+    #         except Exception as e:
+    #             logger.exception(e)
+    #     await ctx.send("Pushed latest data to GitHub.")
+
 
 def setup(client):
     client.add_cog(General(client))

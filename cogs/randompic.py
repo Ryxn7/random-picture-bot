@@ -1,8 +1,11 @@
 import discord
 from discord.ext import commands
-import random
-import requests
 import json
+import aiohttp
+from loguru import logger
+import requests
+import random
+
 
 with open('data/database.json') as d:
     database = json.load(d)
@@ -25,9 +28,8 @@ class randompic(commands.Cog):
         word = list(word)
 
         name = " ".join(word).lower()
-        title = "%20".join(word).lower()
-
-        link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={title}&page=0"
+        query = "%20".join(word).lower()
+        link = database["api_unsplash"].replace('[query]', query)
         data = requests.get(link).json()
 
 
@@ -72,8 +74,7 @@ class randompic(commands.Cog):
         desc = " ".join(new_np).lower()
         title = desc.capitalize()
 
-        unsplash_link = f"https://api.unsplash.com/search/photos?client_id=jGIDUVYIJWjBK2uUEteKA0z8DIOasANTPGSS49XeECc&query={desc}&page=0"
-
+        unsplash_link = database["api_unsplash"].replace('[query]', desc)
         data = requests.get(unsplash_link).json()
 
         if data["total_pages"] == 0:
