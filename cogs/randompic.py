@@ -123,8 +123,10 @@ class randompic(commands.Cog):
         
         embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
 
+        pic_list = sorted(pictures)
+
         list_of_pictures = ""
-        for picture in pictures:
+        for picture in pic_list:
             list_of_pictures += picture + " \n"
         
         embed.add_field(
