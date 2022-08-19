@@ -4,6 +4,7 @@ import json
 import aiohttp
 from loguru import logger
 import requests
+import base64
 import random
 
 
@@ -91,6 +92,43 @@ class randompic(commands.Cog):
             json.dump(pictures,f,indent=4)
         
         print("pictures.json was updated.")
+
+        await self.pushdata()
+
+    async def pushdata(self):
+        filenames = ["data/pictures.json"]
+        for filename in filenames:
+            try:
+                token = database["github_oath"]
+                repo = "Ryxn7/Random-Pic-Bot"
+                branch = "main"
+                url = "https://api.github.com/repos/" + repo + "/contents/" + filename
+
+                base64content = base64.b64encode(open(filename, "rb").read())
+
+                async with aiohttp.ClientSession() as session:
+                    async with session.get(url + '?ref=' + branch, headers={"Authorization": "token " + token}) as data:
+                        data = await data.json()
+                sha = data['sha']
+
+                if base64content.decode('utf-8') + "\n" != data['content']:
+                    message = json.dumps(
+                        {"message": "Automatic data update.",
+                        "branch": branch,
+                        "content": base64content.decode("utf-8"),
+                        "sha": sha}
+                    )
+
+                    async with aiohttp.ClientSession() as session:
+                        async with session.put(url, data=message,
+                                            headers={"Content-Type": "application/json",
+                                                        "Authorization": "token " + token}) as resp:
+                            print(resp)
+                else:
+                    print("Nothing to update.")
+            except Exception as e:
+                logger.exception(e)
+
     
     @commands.command(aliases=['r'])
     async def remove(self, ctx, *rp):
