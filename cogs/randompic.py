@@ -108,7 +108,7 @@ class randompic(commands.Cog):
 
         else:
             await ctx.send(f"{title} does not exist on the Bot's database)" \
-                           f"> Use `b.l` to get the current list of pictures on the Bot's database!")
+                           f"> Use `b.l` to view the list of pictures on the Bot's database!")
 
 
         with open('data/pictures.json', 'w') as f:
