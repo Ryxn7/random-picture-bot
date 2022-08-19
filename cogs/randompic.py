@@ -120,9 +120,8 @@ class randompic(commands.Cog):
                     )
 
                     async with aiohttp.ClientSession() as session:
-                        async with session.put(url, data=message,
-                                            headers={"Content-Type": "application/json",
-                                                        "Authorization": "token " + token}) as resp:
+                        async with session.put(url, data=message, headers={"Content-Type": "application/json",
+                                                                           "Authorization": "token " + token}) as resp:
                             print(resp)
                 else:
                     print("Nothing to update.")
