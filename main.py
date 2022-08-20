@@ -1,5 +1,6 @@
 import os
 from discord.ext import commands
+from loguru import logger
 import json
 
 with open("data/database.json", "r") as f:
@@ -15,7 +16,8 @@ def loadCogs():
        if file.endswith(".py"):
            name = file[:-3]
            client.load_extension(f"cogs.{name}")
-           print(f"Loaded cogs.{name}")
+           logger.info(f"Loaded cogs.{name}")
 
 loadCogs()
+
 client.run(token)
