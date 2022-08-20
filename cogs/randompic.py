@@ -21,7 +21,7 @@ class randompic(commands.Cog):
     def __init__(self, client):
         self.client = client
     
-    #Command to request images from Unsplash API
+    # Command to request images from Unsplash API
     @commands.command(aliases=['randpic', 'rp'])
     async def randompic(self, ctx, *word):
 
@@ -65,7 +65,7 @@ class randompic(commands.Cog):
 
             await ctx.send(embed=embed)
     
-    #Command to add images to pictures.json if none are found on Unsplash API
+    # Command to add images to pictures.json if none are found on Unsplash API
     @commands.command(aliases=['a'])
     async def add(self, ctx, *np):
 
@@ -95,6 +95,7 @@ class randompic(commands.Cog):
 
         await self.pushdata()
 
+    # Automatically push to Github
     async def pushdata(self):
         filenames = ["data/pictures.json"]
         for filename in filenames:
@@ -128,7 +129,7 @@ class randompic(commands.Cog):
             except Exception as e:
                 logger.exception(e)
 
-    
+    # Command to remove an image from the Boy's database
     @commands.command(aliases=['r'])
     async def remove(self, ctx, *rp):
 

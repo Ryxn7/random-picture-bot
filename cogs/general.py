@@ -27,7 +27,7 @@ class General(commands.Cog):
         if ctx.author.id == 367469641150365702:
             await ctx.send('Heya!')
 
-        
+    # Returns information on how to ue the bot        
     @commands.command(aliases=['h'])
     async def help(self, ctx):
 
@@ -63,7 +63,7 @@ class General(commands.Cog):
 
         await ctx.send(embed=embed)
     
-
+    # Returns the invite link for the Bot
     @commands.command(aliases=['i'])
     async def invite(self, ctx):
 
@@ -73,7 +73,7 @@ class General(commands.Cog):
                   
         await ctx.send(message)
 
-
+    # Returns a list of the commands that are offered by the Bot
     @commands.command(name='commands', aliases=['command', 'c'])
     async def _commands(self, ctx):
 
@@ -132,7 +132,7 @@ class General(commands.Cog):
 
         await ctx.send(embed=embed)
 
-   
+    # Command to push changes nade t0 pictures.json to Github
     @commands.command()
     async def gitPush(self, ctx):
         if ctx.author.id == 367469641150365702:
