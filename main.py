@@ -7,6 +7,7 @@ import json
 with open("data/database.json", "r") as f:
     data = json.load(f)
 
+
 token = data["token"]
 client = commands.Bot(command_prefix='b.', case_insensitive=True)
 client.remove_command('help')

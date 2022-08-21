@@ -94,7 +94,7 @@ class randompic(commands.Cog):
 
         await self.pushdata()
 
-    # Automatically push to Github
+    # Commaand to push new data to Github
     async def pushdata(self):
         filenames = ["data/pictures.json"]
         for filename in filenames:
@@ -128,7 +128,7 @@ class randompic(commands.Cog):
             except Exception as e:
                 logger.exception(e)
 
-    # Command to remove an image from the Boy's database
+    # Command to remove an image from the Bot's database
     @commands.command(aliases=['r'])
     async def remove(self, ctx, *rp):
 

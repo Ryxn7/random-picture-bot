@@ -5,6 +5,7 @@ import json
 import base64
 import aiohttp
 
+
 with open('data/database.json') as d:
     database = json.load(d)
 
@@ -27,7 +28,7 @@ class General(commands.Cog):
         if ctx.author.id == 367469641150365702:
             await ctx.send('Heya!')
 
-    # Returns information on how to ue the bot        
+    # Returns information on how to use the bot        
     @commands.command(aliases=['h'])
     async def help(self, ctx):
 
@@ -132,7 +133,7 @@ class General(commands.Cog):
 
         await ctx.send(embed=embed)
 
-    # Command to push changes nade t0 pictures.json to Github
+    # Command to push changes made to pictures.json to Github
     @commands.command()
     async def gitPush(self, ctx):
         if ctx.author.id == 367469641150365702:
