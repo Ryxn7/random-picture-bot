@@ -1,4 +1,5 @@
 import os
+import discord
 from discord.ext import commands
 from loguru import logger
 import json
@@ -7,7 +8,8 @@ import json
 with open("data/database.json", "r") as f:
     data = json.load(f)
 
-
+intents = discord.Intents.default()
+intents.members = True
 token = data["token"]
 client = commands.Bot(command_prefix='b.', case_insensitive=True)
 client.remove_command('help')
