@@ -17,7 +17,6 @@ with open('data/pictures.json') as f:
 
 class randompic(commands.Cog):
 
-
     def __init__(self, client):
         self.client = client
     

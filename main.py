@@ -3,6 +3,7 @@ from discord.ext import commands
 from loguru import logger
 import json
 
+
 with open("data/database.json", "r") as f:
     data = json.load(f)
 
