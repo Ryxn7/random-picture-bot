@@ -9,7 +9,6 @@ with open("data/database.json", "r") as f:
     data = json.load(f)
 
 intents = discord.Intents.default()
-intents.members = True
 token = data["token"]
 client = commands.Bot(command_prefix='b.', case_insensitive=True, intents=intents)
 client.remove_command('help')
