@@ -1,4 +1,4 @@
-discord==1.7.3
+pycord
 aiohttp
 requests
 loguru
