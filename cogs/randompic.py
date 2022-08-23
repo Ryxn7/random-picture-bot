@@ -84,7 +84,7 @@ class randompic(commands.Cog):
             if desc not in pictures:
                 pictures[desc] = []
             pictures[desc].append(pic)
-            await ctx.send(f"{np[-1]} was added to the Bot's database.")
+            await ctx.send(f"`{np[-1]}` was added to the Bot's database.")
 
         else:
             await ctx.send(f'{title} can be found on Unsplash!' \
@@ -233,6 +233,7 @@ class randompic(commands.Cog):
             embed = discord.Embed(title=f"**{name.title()}**", color=0x5e59eb)
 
             embed.set_image(url=photo)
+            embed.set_footer(text=f"`{photo}`")
 
             await ctx.send(embed=embed)
         
