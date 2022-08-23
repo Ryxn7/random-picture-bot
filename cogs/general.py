@@ -27,6 +27,7 @@ class General(commands.Cog):
     async def hi(self, ctx):
         if ctx.author.id == 367469641150365702:
             await ctx.send('Heya!')
+    
 
     # Returns information on how to use the bot        
     @commands.command(aliases=['h'])
@@ -74,7 +75,7 @@ class General(commands.Cog):
                   
         await ctx.send(message)
 
-    # Returns a list of the commands that are offered by the Bot
+    # Returns a list of commands that offered by the Bot
     @commands.command(name='commands', aliases=['command', 'c'])
     async def _commands(self, ctx):
 
