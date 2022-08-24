@@ -33,7 +33,7 @@ class General(commands.Cog):
     @commands.command()
     async def ping(self, ctx):
         ping = int(round(self.client.latency * 1000))
-        await ctx.send(f"Pong! {ping}ms")
+        await ctx.send(f"Pong! Your ping is {ping}ms")
 
 
     # Returns information on how to use the bot        
