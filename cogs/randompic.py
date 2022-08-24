@@ -144,7 +144,7 @@ class randompic(commands.Cog):
 
         if desc in pictures:
             pictures[desc].remove(pic)
-            await ctx.send(f"{rp[-1]} was removed from the Bot's database.")
+            await ctx.send(f"`{rp[-1]}` was removed from the Bot's database.")
 
         else:
             await ctx.send(f"{title} does not exist on the Bot's database)" \
@@ -233,7 +233,7 @@ class randompic(commands.Cog):
             embed = discord.Embed(title=f"**{name.title()}**", color=0x5e59eb)
 
             embed.set_image(url=photo)
-            embed.set_footer(text=f"`{photo}`")
+            embed.set_footer(text=f"> {photo}")
 
             await ctx.send(embed=embed)
         

@@ -28,6 +28,7 @@ class General(commands.Cog):
         if ctx.author.id == 367469641150365702:
             await ctx.send('Heya!')
     
+
     # Returns the User's ping
     @commands.command()
     async def ping(self, ctx):
@@ -71,6 +72,7 @@ class General(commands.Cog):
 
         await ctx.send(embed=embed)
     
+
     # Returns the invite link for the Bot
     @commands.command(aliases=['i'])
     async def invite(self, ctx):
@@ -80,6 +82,7 @@ class General(commands.Cog):
                   f"\n> {invite_link}"
                   
         await ctx.send(message)
+
 
     # Returns a list of commands that offered by the Bot
     @commands.command(name='commands', aliases=['command', 'c'])
@@ -137,8 +140,14 @@ class General(commands.Cog):
                     "\n> **Aliases:** `b.i`",
             inline = False
         )
+        embed.add_field(
+            name = "`b.ping`",
+            value = "> Returns your ping!", \
+            inline = False
+        )
 
         await ctx.send(embed=embed)
+
 
     # Command to push changes made to pictures.json to Github
     @commands.command()
