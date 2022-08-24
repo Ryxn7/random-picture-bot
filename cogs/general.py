@@ -28,6 +28,12 @@ class General(commands.Cog):
         if ctx.author.id == 367469641150365702:
             await ctx.send('Heya!')
     
+    # Returns the User's ping
+    @commands.command()
+    async def ping(self, ctx):
+        ping = int(round(self.client.latency * 1000))
+        await ctx.send(f"Pong! {ping}ms")
+
 
     # Returns information on how to use the bot        
     @commands.command(aliases=['h'])
