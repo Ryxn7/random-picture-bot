@@ -201,6 +201,9 @@ class randompic(commands.Cog):
         embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
 
         pic_list = sorted(pictures)
+        
+        if len(pic_list) == 0:
+            await ctx.send("There are currently no pictures stored on the Bot's database. Try adding pictures by using `b.add`!")
 
         list_of_pictures = ""
         for picture in pic_list:
