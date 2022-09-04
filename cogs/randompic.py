@@ -86,7 +86,7 @@ class randompic(commands.Cog):
         if data["total_pages"] == 0:
             # Create new key if new guild id found
             if guildid not in pictures:
-                pictures[guildid] = []
+                pictures[guildid] = [0]
                 pictures[guildid][0] = {}
 
             # Add to database if entry not found
