@@ -102,7 +102,7 @@ class randompic(commands.Cog):
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
 
-        # await self.pushdata()
+        await self.pushdata()
 
 
     # Automatically push new data to Github
@@ -166,7 +166,7 @@ class randompic(commands.Cog):
         
         print("pictures.json was updated.")
 
-        # await self.pushdata()
+        await self.pushdata()
 
 
     # Automatically push new data to Github
