@@ -84,11 +84,6 @@ class randompic(commands.Cog):
         
         # Check if picture can be found on Unsplash
         if data["total_pages"] == 0:
-            
-            # Create new key if new guild id found
-            if guildid not in pictures:
-                pictures[guildid] = [0]
-                pictures[guildid][0] = {}
 
             # Add to database if entry not found
             if desc not in pictures[guildid][0]:
@@ -146,13 +141,18 @@ class randompic(commands.Cog):
     async def remove(self, ctx, *rp):
 
         rp = list(rp)
-        pic = rp[-1]
-        del_p = rp[:-1]
-        desc = " ".join(del_p).lower()
-        title = desc.capitalize()
-        guildid = str(ctx.guild.id)
 
+        if len(rp) == 1:
+            return await ctx.send("Please add the link of the image you would like to remove")
+        
+        else:
+            pic = rp[-1]
+            del_p = rp[:-1]
+            desc = " ".join(del_p).lower()
+            title = desc.capitalize()
+            guildid = str(ctx.guild.id)
 
+   
         if desc in pictures[guildid][0]:
             pictures[guildid][0][desc].remove(pic)
             await ctx.send(f"`{rp[-1]}` was removed from the Bot's database.")
@@ -227,7 +227,7 @@ class randompic(commands.Cog):
             inline = False
         )
 
-        embed.set_footer(text="Use ```b.picture``` to access these pictures!")
+        embed.set_footer(text="Use b.picture to access these pictures!")
 
         await ctx.send(embed=embed)
 

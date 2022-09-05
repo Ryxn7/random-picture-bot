@@ -9,6 +9,9 @@ import aiohttp
 with open('data/database.json') as d:
     database = json.load(d)
 
+with open('data/pictures.json') as f:
+    pictures = json.load(f)
+
 
 class General(commands.Cog):
         
@@ -21,6 +24,13 @@ class General(commands.Cog):
         activity = discord.Game(name = f"b.help | {invite_link}")
         await self.client.change_presence(status=discord.Status.online, activity=activity)
         logger.info("Random Picture Bot is ready.")
+
+
+    @commands.Cog.listener()
+    async def on_guild_join(self):
+        guildID = self.guild.id
+        pictures[guildID] == [0]
+        pictures[guildID][0] == {}
 
 
     @commands.command()
