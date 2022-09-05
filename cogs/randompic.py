@@ -205,6 +205,8 @@ class randompic(commands.Cog):
         if desc in pictures[guildid][0]:
             pictures[guildid][0][desc].remove(pic)
             await ctx.send(f"`{rp[-1]}` was removed from the Bot's database.")
+            if pictures[guildid][0][desc] == []:
+                del pictures[guildid][0][desc]
 
         else:
             await ctx.send(f"{title} does not exist on the Bot's database." \
