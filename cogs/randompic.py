@@ -84,6 +84,7 @@ class randompic(commands.Cog):
         
         # Check if picture can be found on Unsplash
         if data["total_pages"] == 0:
+            
             # Create new key if new guild id found
             if guildid not in pictures:
                 pictures[guildid] = [0]
@@ -102,7 +103,7 @@ class randompic(commands.Cog):
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
 
-        await self.pushdata()
+        # await self.pushdata()
 
 
     # Automatically push new data to Github
@@ -157,8 +158,8 @@ class randompic(commands.Cog):
             await ctx.send(f"`{rp[-1]}` was removed from the Bot's database.")
 
         else:
-            await ctx.send(f"{title} does not exist on the Bot's database)" \
-                           f"> Use `b.l` to view the list of pictures on the Bot's database!")
+            await ctx.send(f"{title} does not exist on the Bot's database." \
+                           f"> Use `b.l` to view the list of pictures on the Bot's database.")
 
 
         with open('data/pictures.json', 'w') as f:
@@ -166,7 +167,7 @@ class randompic(commands.Cog):
         
         print("pictures.json was updated.")
 
-        await self.pushdata()
+        # await self.pushdata()
 
 
     # Automatically push new data to Github
@@ -226,7 +227,7 @@ class randompic(commands.Cog):
             inline = False
         )
 
-        embed.set_footer(text="Use `b.picture` to access these pictures!")
+        embed.set_footer(text="Use ```b.picture``` to access these pictures!")
 
         await ctx.send(embed=embed)
 
