@@ -9,9 +9,6 @@ import aiohttp
 with open('data/database.json') as d:
     database = json.load(d)
 
-with open('data/pictures.json') as f:
-    pictures = json.load(f)
-
 
 class General(commands.Cog):
         
