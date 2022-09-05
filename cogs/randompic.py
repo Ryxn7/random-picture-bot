@@ -17,9 +17,58 @@ with open('data/pictures.json') as f:
 
 class randompic(commands.Cog):
 
+
     def __init__(self, client):
         self.client = client
-    
+
+
+    @commands.Cog.listener()
+    async def on_guild_join(self, guild):
+        guildID = str(guild.id)
+        pictures[guildID] = [0]
+        pictures[guildID][0] = {}
+
+        with open('data/pictures.json', 'w') as f:
+            json.dump(pictures,f,indent=4)
+
+        await self.pushdata()
+
+
+    # Automatically push new data to Github
+    async def pushdata(self):
+        filenames = ["data/pictures.json"]
+        for filename in filenames:
+            try:
+                token = database["github_oath"]
+                repo = "Ryxn7/Random-Pic-Bot"
+                branch = "main"
+                url = "https://api.github.com/repos/" + repo + "/contents/" + filename
+
+                base64content = base64.b64encode(open(filename, "rb").read())
+
+                async with aiohttp.ClientSession() as session:
+                    async with session.get(url + '?ref=' + branch, headers={"Authorization": "token " + token}) as data:
+                        data = await data.json()
+                sha = data['sha']
+
+                if base64content.decode('utf-8') + "\n" != data['content']:
+                    message = json.dumps(
+                        {"message": "Automatic data update.",
+                        "branch": branch,
+                        "content": base64content.decode("utf-8"),
+                        "sha": sha}
+                    )
+
+                    async with aiohttp.ClientSession() as session:
+                        async with session.put(url, data=message, headers={"Content-Type": "application/json",
+                                                                           "Authorization": "token " + token}) as resp:
+                            print(resp)
+                else:
+                    print("Nothing to update.")
+            except Exception as e:
+                logger.exception(e)
+
+
     # Command to request images from Unsplash API
     @commands.command(aliases=['randpic', 'rp'])
     async def randompic(self, ctx, *word):
@@ -98,7 +147,7 @@ class randompic(commands.Cog):
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
 
-        # await self.pushdata()
+        await self.pushdata()
 
 
     # Automatically push new data to Github
@@ -167,7 +216,7 @@ class randompic(commands.Cog):
         
         print("pictures.json was updated.")
 
-        # await self.pushdata()
+        await self.pushdata()
 
 
     # Automatically push new data to Github

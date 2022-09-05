@@ -26,13 +26,6 @@ class General(commands.Cog):
         logger.info("Random Picture Bot is ready.")
 
 
-    @commands.Cog.listener()
-    async def on_guild_join(self):
-        guildID = self.guild.id
-        pictures[guildID] == [0]
-        pictures[guildID][0] == {}
-
-
     @commands.command()
     async def hi(self, ctx):
         if ctx.author.id == 367469641150365702:
