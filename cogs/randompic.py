@@ -122,27 +122,14 @@ class randompic(commands.Cog):
 
         np = list(np)
         pic = np[-1]
-        new_np = np[:-1]
-        desc = " ".join(new_np).lower()
-        title = desc.capitalize()
+        desc = " ".join(np[:-1]).lower()
         guildid = str(ctx.guild.id)
-
-        unsplash_link = database["api_unsplash"].replace('[query]', desc)
-        data = requests.get(unsplash_link).json()
-
         
-        # Check if picture can be found on Unsplash
-        if data["total_pages"] == 0:
-
-            # Add to database if entry not found
-            if desc not in pictures[guildid][0]:
-                pictures[guildid][0][desc] = []
-            pictures[guildid][0][desc].append(pic)
-            await ctx.send(f"`{np[-1]}` was added to the Bot's database.")
-
-        else:
-            await ctx.send(f'{title} can be found on Unsplash!' \
-                           f"> Use `b.rp` to search for {title}!")
+        # Add to database if entry not found
+        if desc not in pictures[guildid][0]:
+            pictures[guildid][0][desc] = []
+        pictures[guildid][0][desc].append(pic)
+        await ctx.send(f"`{np[-1]}` was added to the Bot's database.")
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
