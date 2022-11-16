@@ -23,21 +23,21 @@ class General(commands.Cog):
         logger.info("Random Picture Bot is ready.")
 
 
-    @commands.command()
+    @discord.slash_command()
     async def hi(self, ctx):
         if ctx.author.id == 367469641150365702:
             await ctx.send('Heya!')
     
 
     # Returns the User's ping
-    @commands.command()
+    @discord.slash_command()
     async def ping(self, ctx):
         ping = int(round(self.client.latency * 1000))
         await ctx.send(f"Pong! Your ping is {ping}ms")
 
 
     # Returns information on how to use the bot        
-    @commands.command(aliases=['h'])
+    @discord.slash_command(aliases=['h'])
     async def help(self, ctx):
 
         embed = discord.Embed(
@@ -74,7 +74,7 @@ class General(commands.Cog):
     
 
     # Returns the invite link for the Bot
-    @commands.command(aliases=['i'])
+    @discord.slash_command(aliases=['i'])
     async def invite(self, ctx):
 
         invite_link = database["invite_link"]
@@ -85,7 +85,7 @@ class General(commands.Cog):
 
 
     # Returns a list of commands that offered by the Bot
-    @commands.command(name='commands', aliases=['command', 'c'])
+    @discord.slash_command(name='commands', aliases=['command', 'c'])
     async def _commands(self, ctx):
 
         embed = discord.Embed(
@@ -156,7 +156,7 @@ class General(commands.Cog):
 
 
     # Command to push changes made to pictures.json to Github
-    @commands.command()
+    @discord.slash_command()
     async def gitPush(self, ctx):
         if ctx.author.id == 367469641150365702:
             filenames = ["data/pictures.json"]
