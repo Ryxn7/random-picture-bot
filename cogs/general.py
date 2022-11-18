@@ -54,14 +54,14 @@ class General(commands.Cog):
 
         embed.add_field(
             name = "Commands List",
-            value = "`b.commands` > Returns the list of Random Pictures Bot's commands!" \
+            value = "`/commands` > Returns the list of Random Pictures Bot's commands!" \
                     "\nAliases: `b.command`, `b.c`",
             inline = False
         )
 
         embed.add_field(
             name = "Bot Invite Link",
-            value = "`b.invite` > Returns the bot's invite link" \
+            value = "`/invite` > Returns the bot's invite link" \
                     "\nAliases: `b.i`",
             inline = False
         )
@@ -94,60 +94,53 @@ class General(commands.Cog):
             )
 
         embed.add_field(
-            name = "***b.help***",
-            value = "> Returns the help prompt." \
-                    "\n> `(Aliases: b.h)`",
+            name = "***/help***",
+            value = "> Returns the Bot's help prompt.",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.randompic (pic_req)***",
-            value = "> Returns the a random picture of your request!" \
-                    "\n> `(Aliases: b.randpic, b.rp)`" \
-                    "\n> `Ex: b.randompic dog`",
+            name = "***/randompic (pic_req)***",
+            value = "> Returns a random picture of your request!"
+                    "\n> `Ex: /randompic dog`",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.add (pic_name) (link)***",
-            value = "> Use this command to add pictures to the bot's online database!" \
-                    "\n> `(Aliases: b.a)`" \
-                    "\n> `Ex: b.add vega65 (image_link)`",
+            name = "***/add (pic_name) (link)***",
+            value = "> Use this command to add pictures to the bot's online database!"
+                    "\n> `Ex: /add vega65 (image_link)`",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.remove (pic_name) (link)***",
-            value = "> Use this command to remove a picture from the bot's online database!" \
-                    "\n> `(Aliases:  b.r)`" \
-                    "\n> `Ex: b.remove vega65 (image_link)`",
+            name = "***/remove (pic_name) (link)***",
+            value = "> Use this command to remove a picture from the bot's online database!"
+                    "\n> `Ex: /remove vega65 (image_link)`",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.list***",
-            value = "> Returns the list of pictures on the bot's online database!" \
-                    "\n> `(Aliases: b.l)`",
+            name = "***/list***",
+            value = "> Returns the list of pictures on the bot's online database!",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.picture (pic_name)***",
-            value = "> Returns the requested picture from the bot's online database!" \
-                    "\n> `(Aliases: b.p)`" \
-                    "\n> `Ex: b.picture vega65`",
+            name = "***/picture (pic_name)***",
+            value = "> Returns the requested picture from the bot's online database!"
+                    "\n> `Ex: /picture vega65`",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.invite***",
-            value = "> Returns the invite link for Random Picture Bot!" \
-                    "\n> `(Aliases: b.i)`",
+            name = "***/invite***",
+            value = "> Returns the invite link for Random Picture Bot!",
             inline = False
         )
 
         embed.add_field(
-            name = "***b.ping***",
+            name = "***/ping***",
             value = "> Returns your ping!",
             inline = False
         )
