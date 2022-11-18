@@ -70,7 +70,7 @@ class randompic(commands.Cog):
 
 
     # Command to request images from Unsplash API
-    @discord.slash_command(name='randompicture', description='Random Picture of your Request')
+    @discord.slash_command(name='randompicture', description='Returns a random picture of your Request')
     async def randompic(self, ctx, *word):
 
 
