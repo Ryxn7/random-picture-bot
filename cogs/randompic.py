@@ -70,7 +70,7 @@ class randompic(commands.Cog):
 
 
     # Command to request images from Unsplash API
-    @discord.slash_command(aliases=['randpic', 'rp'])
+    @discord.slash_command(name='randompicture', description='Random Picture of your Request')
     async def randompic(self, ctx, *word):
 
 
@@ -117,7 +117,7 @@ class randompic(commands.Cog):
     
 
     # Command to add images to pictures.json if none are found on Unsplash API
-    @discord.slash_command(aliases=['a'])
+    @discord.slash_command(name='add', description='Add a picture if it cannot be found on the Unsplash API')
     async def add(self, ctx, *np):
 
         np = list(np)
@@ -173,7 +173,7 @@ class randompic(commands.Cog):
 
 
     # Command to remove an image from the Bot's database
-    @discord.slash_command(aliases=['r'])
+    @discord.slash_command(name='remove', description='Remove a picture if it cannot be found on the Unsplash API')
     async def remove(self, ctx, *rp):
 
         rp = list(rp)
@@ -244,7 +244,7 @@ class randompic(commands.Cog):
     
 
     # Command that shows the list of added pictures
-    @discord.slash_command(aliases=["l"])
+    @discord.slash_command(name='list', description='Returns the list of pictures that have been added to the bot manually')
     async def list(self, ctx):
         
         guildId = str(ctx.guild.id)
@@ -271,7 +271,7 @@ class randompic(commands.Cog):
 
 
     # Command to retrieve and send the requested picture from the Bot's database
-    @discord.slash_command(aliases=["p"])
+    @discord.slash_command(name='picture', description='How to access manually added pictures')
     async def picture(self, ctx, *word):
 
         word = list(word)
