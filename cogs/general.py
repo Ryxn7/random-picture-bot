@@ -26,14 +26,14 @@ class General(commands.Cog):
     @discord.slash_command(name='hi')
     async def hi(self, ctx):
         if ctx.author.id == 367469641150365702:
-            await ctx.send('Heya!')
+            await ctx.respond('Heya!')
     
 
     # Returns the User's ping
     @discord.slash_command(name='ping')
     async def ping(self, ctx):
         ping = int(round(self.client.latency * 1000))
-        await ctx.send(f"Pong! Your ping is {ping}ms")
+        await ctx.respond(f"Pong! Your ping is {ping}ms")
 
 
     # Returns information on how to use the bot        
@@ -54,15 +54,13 @@ class General(commands.Cog):
 
         embed.add_field(
             name = "Commands List",
-            value = "`/commands` > Returns the list of Random Pictures Bot's commands!" \
-                    "\nAliases: `b.command`, `b.c`",
+            value = "`/commands` > Returns the list of Random Pictures Bot's commands!",
             inline = False
         )
 
         embed.add_field(
             name = "Bot Invite Link",
-            value = "`/invite` > Returns the bot's invite link" \
-                    "\nAliases: `b.i`",
+            value = "`/invite` > Returns the bot's invite link",
             inline = False
         )
         
@@ -70,7 +68,7 @@ class General(commands.Cog):
         embed.set_thumbnail(url=image)
         embed.set_footer(text="By Ryxn <3")
 
-        await ctx.send(embed=embed)
+        await ctx.respond(embed=embed)
     
 
     # Returns the invite link for the Bot
@@ -81,7 +79,7 @@ class General(commands.Cog):
         message = "Invite Random Picture Bot to your own server using this link!" \
                   f"\n> {invite_link}"
                   
-        await ctx.send(message)
+        await ctx.respond(message)
 
 
     # Returns a list of commands that offered by the Bot
@@ -145,7 +143,7 @@ class General(commands.Cog):
             inline = False
         )
 
-        await ctx.send(embed=embed)
+        await ctx.respond(embed=embed)
 
 
     # Command to push changes made to pictures.json to Github
@@ -183,7 +181,7 @@ class General(commands.Cog):
                         print("Nothing to update.")
                 except Exception as e:
                     logger.exception(e)
-            await ctx.send("Pushed latest data to GitHub.")
+            await ctx.respond("Pushed latest data to GitHub.")
 
 
 def setup(client):

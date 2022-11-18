@@ -83,7 +83,7 @@ class randompic(commands.Cog):
 
         # Checks if the request can be found on Unsplash
         if data["total_pages"] == 0:
-            await ctx.send(f"There are no pictures for {name} on Unsplash :/" \
+            await ctx.respond(f"There are no pictures for {name} on Unsplash :/" \
                             "\nUse `b.add` to add pictures to the bots online database." \
                             "\n> Use `b.commands` to view how to use the command.")
 
@@ -113,7 +113,7 @@ class randompic(commands.Cog):
             embed.set_image(url=photo)
 
 
-            await ctx.send(embed=embed)
+            await ctx.respond(embed=embed)
     
 
     # Command to add images to pictures.json if none are found on Unsplash API
@@ -129,7 +129,7 @@ class randompic(commands.Cog):
         if desc not in pictures[guildid][0]:
             pictures[guildid][0][desc] = []
         pictures[guildid][0][desc].append(pic)
-        await ctx.send(f"`{np[-1]}` was added to the Bot's database.")
+        await ctx.respond(f"`{np[-1]}` was added to the Bot's database.")
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
@@ -179,7 +179,7 @@ class randompic(commands.Cog):
         rp = list(rp)
 
         if len(rp) == 1:
-            return await ctx.send("Please add the link of the image you would like to remove")
+            return await ctx.respond("Please add the link of the image you would like to remove")
         
         else:
             pic = rp[-1]
@@ -191,12 +191,12 @@ class randompic(commands.Cog):
    
         if desc in pictures[guildid][0]:
             pictures[guildid][0][desc].remove(pic)
-            await ctx.send(f"`{rp[-1]}` was removed from the Bot's database.")
+            await ctx.respond(f"`{rp[-1]}` was removed from the Bot's database.")
             if pictures[guildid][0][desc] == []:
                 del pictures[guildid][0][desc]
 
         else:
-            await ctx.send(f"{title} does not exist on the Bot's database." \
+            await ctx.respond(f"{title} does not exist on the Bot's database." \
                            f"> Use `b.l` to view the list of pictures on the Bot's database.")
 
 
@@ -253,7 +253,7 @@ class randompic(commands.Cog):
         pic_list = sorted(pictures[guildId][0])
         
         if len(pic_list) == 0:
-            await ctx.send("There are currently no pictures stored on the Bot's database. Try adding pictures by using `b.add`!")
+            await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `b.add`!")
 
         list_of_pictures = ""
         for picture in pic_list:
@@ -267,10 +267,10 @@ class randompic(commands.Cog):
 
         embed.set_footer(text="Use b.picture to access these pictures!")
 
-        await ctx.send(embed=embed)
+        await ctx.respond(embed=embed)
 
 
-    # Command to retrieve and send the requested picture from the Bot's database
+    # Command to retrieve and respond the requested picture from the Bot's database
     @discord.slash_command(name='picture', description='How to access manually added pictures')
     async def picture(self, ctx, *word):
 
@@ -280,7 +280,7 @@ class randompic(commands.Cog):
         guildId = str(ctx.guild.id)
 
         if name == "":
-            return await ctx.send("> Use `b.list` to get the list of pictures that are available on RPB's database" \
+            return await ctx.respond("> Use `b.list` to get the list of pictures that are available on RPB's database" \
                                   "\n> Use `b.add` to add your own pictures to RPB's database")
         # Return the requested image from pictures.json
         if name in pictures[guildId][0]:
@@ -292,10 +292,10 @@ class randompic(commands.Cog):
             embed.set_image(url=photo)
             embed.set_footer(text=f"> {photo}")
 
-            await ctx.send(embed=embed)
+            await ctx.respond(embed=embed)
         
         else:
-            await ctx.send(f"{name} cannot be found on RPB's database" \
+            await ctx.respond(f"{name} cannot be found on RPB's database" \
                             "\n> Use `b.list` to view the list of pictures that are available on RPB's database" \
                             "\n> Use `b.add` to add your own picture to RPB's database")
 
