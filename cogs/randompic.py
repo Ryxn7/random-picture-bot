@@ -69,10 +69,9 @@ class randompic(commands.Cog):
                 logger.exception(e)
 
 
-    # Command to request images from Unsplash API
+    # Command to request imagesz from Unsplash API
     @discord.slash_command(name='randompicture', description='Returns a random picture of your Request')
     async def randompic(self, ctx, *word):
-
 
         word = list(word)
 
@@ -84,8 +83,8 @@ class randompic(commands.Cog):
         # Checks if the request can be found on Unsplash
         if data["total_pages"] == 0:
             await ctx.respond(f"There are no pictures for {name} on Unsplash :/" \
-                            "\nUse `b.add` to add pictures to the bots online database." \
-                            "\n> Use `b.commands` to view how to use the command.")
+                            "\nUse `/add` to add pictures to the bots online database." \
+                            "\n> Use `/commands` to view how to use the command.")
 
         # Send a random picture of the request
         else:

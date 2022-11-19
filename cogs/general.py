@@ -18,12 +18,12 @@ class General(commands.Cog):
     @commands.Cog.listener()
     async def on_ready(self):
         invite_link = database["invite_link"]
-        activity = discord.Game(name = f"b.help | {invite_link}")
+        activity = discord.Game(name = f"/help | {invite_link}")
         await self.client.change_presence(status=discord.Status.online, activity=activity)
         logger.info("Random Picture Bot is ready.")
 
 
-    @discord.slash_command(name='hi')
+    @discord.SlashCommand(name='hi')
     async def hi(self, ctx):
         if ctx.author.id == 367469641150365702:
             await ctx.respond('Heya!')
