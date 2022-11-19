@@ -23,7 +23,7 @@ class General(commands.Cog):
         logger.info("Random Picture Bot is ready.")
 
 
-    @discord.SlashCommand(name='hi')
+    @discord.slash_command(name='hi')
     async def hi(self, ctx):
         if ctx.author.id == 367469641150365702:
             await ctx.respond('Heya!')
