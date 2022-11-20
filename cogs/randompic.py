@@ -117,7 +117,6 @@ class randompic(commands.Cog):
     async def add(self, ctx, Add_a_new_picture):
 
         rp = Add_a_new_picture
-        rp = list(rp)
         pic = rp[-1]
         desc = " ".join(rp[:-1]).lower()
         guildid = str(ctx.guild.id)
@@ -174,7 +173,6 @@ class randompic(commands.Cog):
     async def remove(self, ctx, pic_to_remove_from_bot):
 
         rp = pic_to_remove_from_bot
-        rp = list(rp)
 
         if len(rp) == 1:
             return await ctx.respond("Please add the link of the image you would like to remove")
