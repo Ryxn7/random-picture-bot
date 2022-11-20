@@ -71,18 +71,15 @@ class randompic(commands.Cog):
 
     # Command to request imagesz from Unsplash API
     @discord.slash_command(name='randompicture', description='Returns a random picture of your Request')
-    async def randompic(self, ctx, *word):
+    async def randompic(self, ctx, word):
 
-        word = list(word)
-
-        name = " ".join(word).lower()
-        query = "%20".join(word).lower()
-        link = database["api_unsplash"].replace('[query]', query)
+        print(word)
+        link = database["api_unsplash"].replace('[query]', word)
         data = requests.get(link).json()
 
         # Checks if the request can be found on Unsplash
         if data["total_pages"] == 0:
-            await ctx.respond(f"There are no pictures for {name} on Unsplash :/" \
+            await ctx.respond(f"There are no pictures for {word} on Unsplash :/" \
                             "\nUse `/add` to add pictures to the bots online database." \
                             "\n> Use `/commands` to view how to use the command.")
 
@@ -97,7 +94,7 @@ class randompic(commands.Cog):
             invite_link = database["invite_link"]
 
 
-            embed = discord.Embed(title=f"**{name.title()}**", color=0x4ADEDE)
+            embed = discord.Embed(title=f"**{word.title()}**", color=0x4ADEDE)
 
             embed.add_field(
                 name = "Description",
@@ -117,18 +114,19 @@ class randompic(commands.Cog):
 
     # Command to add images to pictures.json if none are found on Unsplash API
     @discord.slash_command(name='add', description='Add a picture if it cannot be found on the Unsplash API')
-    async def add(self, ctx, *np):
+    async def add(self, ctx, Add_a_new_picture):
 
-        np = list(np)
-        pic = np[-1]
-        desc = " ".join(np[:-1]).lower()
+        rp = Add_a_new_picture
+        rp = list(rp)
+        pic = rp[-1]
+        desc = " ".join(rp[:-1]).lower()
         guildid = str(ctx.guild.id)
         
         # Add to database if entry not found
         if desc not in pictures[guildid][0]:
             pictures[guildid][0][desc] = []
         pictures[guildid][0][desc].append(pic)
-        await ctx.respond(f"`{np[-1]}` was added to the Bot's database.")
+        await ctx.respond(f"`{rp[-1]}` was added to the Bot's database.")
 
         with open('data/pictures.json', 'w') as f:
             json.dump(pictures,f,indent=4)
@@ -173,8 +171,9 @@ class randompic(commands.Cog):
 
     # Command to remove an image from the Bot's database
     @discord.slash_command(name='remove', description='Remove a picture if it cannot be found on the Unsplash API')
-    async def remove(self, ctx, *rp):
+    async def remove(self, ctx, pic_to_remove_from_bot):
 
+        rp = pic_to_remove_from_bot
         rp = list(rp)
 
         if len(rp) == 1:
@@ -271,22 +270,19 @@ class randompic(commands.Cog):
 
     # Command to retrieve and respond the requested picture from the Bot's database
     @discord.slash_command(name='picture', description='How to access manually added pictures')
-    async def picture(self, ctx, *word):
+    async def picture(self, ctx, word):
 
-        word = list(word)
-
-        name = " ".join(word).lower()
         guildId = str(ctx.guild.id)
 
-        if name == "":
+        if word == "":
             return await ctx.respond("> Use `b.list` to get the list of pictures that are available on RPB's database" \
                                   "\n> Use `b.add` to add your own pictures to RPB's database")
         # Return the requested image from pictures.json
-        if name in pictures[guildId][0]:
+        if word in pictures[guildId][0]:
 
-            photo = pictures[guildId][0][name][random.randint(0, len(pictures[guildId][0][name]) - 1)]
+            photo = pictures[guildId][0][word][random.randint(0, len(pictures[guildId][0][word]) - 1)]
     
-            embed = discord.Embed(title=f"**{name.title()}**", color=0x5e59eb)
+            embed = discord.Embed(title=f"**{word.title()}**", color=0x5e59eb)
 
             embed.set_image(url=photo)
             embed.set_footer(text=f"> {photo}")
@@ -294,7 +290,7 @@ class randompic(commands.Cog):
             await ctx.respond(embed=embed)
         
         else:
-            await ctx.respond(f"{name} cannot be found on RPB's database" \
+            await ctx.respond(f"{word} cannot be found on RPB's database" \
                             "\n> Use `b.list` to view the list of pictures that are available on RPB's database" \
                             "\n> Use `b.add` to add your own picture to RPB's database")
 
