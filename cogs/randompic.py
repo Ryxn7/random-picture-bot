@@ -182,7 +182,6 @@ class randompic(commands.Cog):
             desc = " ".join(del_p).lower()
             title = desc.capitalize()
             guildid = str(ctx.guild.id)
-
    
         if desc in pictures[guildid][0]:
             pictures[guildid][0][desc].remove(pic)
@@ -192,7 +191,7 @@ class randompic(commands.Cog):
 
         else:
             await ctx.respond(f"{title} does not exist on the Bot's database." \
-                           f"> Use `b.l` to view the list of pictures on the Bot's database.")
+                           f"> Use `/list` to view the list of pictures on the Bot's database.")
 
 
         with open('data/pictures.json', 'w') as f:
@@ -248,7 +247,7 @@ class randompic(commands.Cog):
         pic_list = sorted(pictures[guildId][0])
         
         if len(pic_list) == 0:
-            await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `b.add`!")
+            await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `/add`!")
 
         list_of_pictures = ""
         for picture in pic_list:
@@ -272,8 +271,8 @@ class randompic(commands.Cog):
         guildId = str(ctx.guild.id)
 
         if word == "":
-            return await ctx.respond("> Use `b.list` to get the list of pictures that are available on RPB's database" \
-                                  "\n> Use `b.add` to add your own pictures to RPB's database")
+            return await ctx.respond("> Use `/list` to get the list of pictures that are available on RPB's database" \
+                                  "\n> Use `/add` to add your own pictures to RPB's database")
         # Return the requested image from pictures.json
         if word in pictures[guildId][0]:
 
@@ -288,8 +287,8 @@ class randompic(commands.Cog):
         
         else:
             await ctx.respond(f"{word} cannot be found on RPB's database" \
-                            "\n> Use `b.list` to view the list of pictures that are available on RPB's database" \
-                            "\n> Use `b.add` to add your own picture to RPB's database")
+                            "\n> Use `/list` to view the list of pictures that are available on RPB's database" \
+                            "\n> Use `/add` to add your own picture to RPB's database")
 
 
 def setup(client):
