@@ -117,9 +117,9 @@ class randompic(commands.Cog):
 
     # Command to add images to pictures.json if none are found on Unsplash API
     @discord.slash_command(name='add', description='Add a picture if it cannot be found on the Unsplash API')
-    async def add(self, ctx, Add_a_new_picture):
+    async def add(self, ctx, name):
 
-        rp = Add_a_new_picture.split()
+        rp = name.split()
         pic = rp[-1]
         desc = " ".join(rp[:-1]).lower()
         guildid = str(ctx.guild.id)
@@ -173,9 +173,9 @@ class randompic(commands.Cog):
 
     # Command to remove an image from the Bot's database
     @discord.slash_command(name='remove', description='Remove a picture if it cannot be found on the Unsplash API')
-    async def remove(self, ctx, pic_to_remove_from_bot):
+    async def remove(self, ctx, name):
 
-        rp = pic_to_remove_from_bot.split()
+        rp = name.split()
 
         if len(rp) == 1:
             return await ctx.respond("Please add the link of the image you would like to remove")
@@ -241,59 +241,59 @@ class randompic(commands.Cog):
                 logger.exception(e)
     
 
-    # # Command that shows the list of added pictures
-    # @discord.slash_command(name='list', description="Returns the list of pictures that have been added to the Bot's database")
-    # async def list(self, ctx):
+    # Command that shows the list of added pictures
+    @discord.slash_command(name='list', description="Returns the list of pictures that have been added to the Bot's database")
+    async def list(self, ctx):
         
-    #     guildId = str(ctx.guild.id)
-    #     embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
+        guildId = str(ctx.guild.id)
+        embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
 
-    #     pic_list = sorted(pictures[guildId][0])
+        pic_list = sorted(pictures[guildId][0])
         
-    #     if len(pic_list) == 0:
-    #         await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `/add`!")
+        if len(pic_list) == 0:
+            await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `/add`!")
 
-    #     list_of_pictures = ""
-    #     for picture in pic_list:
-    #         list_of_pictures += picture + " \n"
+        list_of_pictures = ""
+        for picture in pic_list:
+            list_of_pictures += picture + " \n"
         
-    #     embed.add_field(
-    #         name = "Topics",
-    #         value = list_of_pictures,
-    #         inline = False
-    #     )
+        embed.add_field(
+            name = "Topics",
+            value = list_of_pictures,
+            inline = False
+        )
 
-    #     embed.set_footer(text="Use /picture to access these pictures!")
+        embed.set_footer(text="Use /picture to access these pictures!")
 
-    #     await ctx.respond(embed=embed)
+        await ctx.respond(embed=embed)
 
 
-    # # Command to retrieve and respond the requested picture from the Bot's database
-    # @discord.slash_command(name='picture', description='How to access manually added pictures')
-    # async def picture(self, ctx, word):
+    # Command to retrieve and respond the requested picture from the Bot's database
+    @discord.slash_command(name='picture', description='How to access manually added pictures')
+    async def picture(self, ctx, word):
 
-    #     guildId = str(ctx.guild.id)
+        guildId = str(ctx.guild.id)
 
-    #     if word == "":
-    #         return await ctx.respond("> Use `/list` to get the list of pictures that are available on RPB's database" \
-    #                               "\n> Use `/add` to add your own pictures to RPB's database")
+        if word == "":
+            return await ctx.respond("> Use `/list` to get the list of pictures that are available on RPB's database" \
+                                  "\n> Use `/add` to add your own pictures to RPB's database")
 
-    #     # Return the requested image from pictures.json
-    #     if word in pictures[guildId][0]:
+        # Return the requested image from pictures.json
+        if word in pictures[guildId][0]:
 
-    #         photo = pictures[guildId][0][word][random.randint(0, len(pictures[guildId][0][word]) - 1)]
+            photo = pictures[guildId][0][word][random.randint(0, len(pictures[guildId][0][word]) - 1)]
     
-    #         embed = discord.Embed(title=f"**{word.title()}**", color=0x5e59eb)
+            embed = discord.Embed(title=f"**{word.title()}**", color=0x5e59eb)
 
-    #         embed.set_image(url=photo)
-    #         embed.set_footer(text=f"> {photo}")
+            embed.set_image(url=photo)
+            embed.set_footer(text=f"> {photo}")
 
-    #         await ctx.respond(embed=embed)
+            await ctx.respond(embed=embed)
         
-    #     else:
-    #         await ctx.respond(f"{word} cannot be found on RPB's database" \
-    #                         "\n> Use `/list` to view the list of pictures that are available on RPB's database" \
-    #                         "\n> Use `/add` to add your own picture to RPB's database")
+        else:
+            await ctx.respond(f"{word} cannot be found on RPB's database" \
+                            "\n> Use `/list` to view the list of pictures that are available on RPB's database" \
+                            "\n> Use `/add` to add your own picture to RPB's database")
 
 
 def setup(client):
