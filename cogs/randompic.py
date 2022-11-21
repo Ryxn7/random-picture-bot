@@ -116,7 +116,7 @@ class randompic(commands.Cog):
     
 
     # Command to add images to pictures.json if none are found on Unsplash API
-    @discord.slash_command(name='add', description='Add a picture if it cannot be found on the Unsplash API')
+    @discord.slash_command(name='add', description="Add a picture to the Bot's database > (picture_name) (picture_link)")
     async def add(self, ctx, link):
 
         rp = link.split()
@@ -172,7 +172,7 @@ class randompic(commands.Cog):
 
 
     # Command to remove an image from the Bot's database
-    @discord.slash_command(name='remove', description='Remove a picture if it cannot be found on the Unsplash API')
+    @discord.slash_command(name='remove', description="Remove a picture from the Bot's database > (picture_name) (picture_link)")
     async def remove(self, ctx, link):
 
         rp = link.split()
@@ -242,7 +242,7 @@ class randompic(commands.Cog):
     
 
     # Command that shows the list of added pictures
-    @discord.slash_command(name='list', description="Returns the list of pictures that have been added to the Bot's database")
+    @discord.slash_command(name='list', description="Returns the list of pictures on the Bot's database")
     async def list(self, ctx):
         
         guildId = str(ctx.guild.id)
@@ -251,7 +251,7 @@ class randompic(commands.Cog):
         pic_list = sorted(pictures[guildId][0])
         
         if len(pic_list) == 0:
-            await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `/add`!")
+            await ctx.respond("There are currently no pictures stored on the Bot's database. Add pictures by using `/add`!")
 
         list_of_pictures = ""
         for picture in pic_list:
@@ -269,7 +269,7 @@ class randompic(commands.Cog):
 
 
     # Command to retrieve and respond the requested picture from the Bot's database
-    @discord.slash_command(name='picture', description='How to access manually added pictures')
+    @discord.slash_command(name='picture', description='Access your pictures > (picture_name)')
     async def picture(self, ctx, word):
 
         guildId = str(ctx.guild.id)
