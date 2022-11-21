@@ -117,9 +117,9 @@ class randompic(commands.Cog):
 
     # Command to add images to pictures.json if none are found on Unsplash API
     @discord.slash_command(name='add', description='Add a picture if it cannot be found on the Unsplash API')
-    async def add(self, ctx, name):
+    async def add(self, ctx, link):
 
-        rp = name.split()
+        rp = link.split()
         pic = rp[-1]
         desc = " ".join(rp[:-1]).lower()
         guildid = str(ctx.guild.id)
@@ -173,9 +173,9 @@ class randompic(commands.Cog):
 
     # Command to remove an image from the Bot's database
     @discord.slash_command(name='remove', description='Remove a picture if it cannot be found on the Unsplash API')
-    async def remove(self, ctx, name):
+    async def remove(self, ctx, link):
 
-        rp = name.split()
+        rp = link.split()
 
         if len(rp) == 1:
             return await ctx.respond("Please add the link of the image you would like to remove")
