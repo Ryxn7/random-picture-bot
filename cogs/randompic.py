@@ -73,6 +73,7 @@ class randompic(commands.Cog):
     @discord.slash_command(name='randompicture', description='Returns a random picture of your Request')
     async def randompic(self, ctx, word):
 
+        print(word)
         rp = word.split()
         print(rp)
 
@@ -240,31 +241,31 @@ class randompic(commands.Cog):
                 logger.exception(e)
     
 
-    # Command that shows the list of added pictures
-    @discord.slash_command(name='list', description="Returns the list of pictures that have been added to the Bot's database")
-    async def list(self, ctx):
+    # # Command that shows the list of added pictures
+    # @discord.slash_command(name='list', description="Returns the list of pictures that have been added to the Bot's database")
+    # async def list(self, ctx):
         
-        guildId = str(ctx.guild.id)
-        embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
+    #     guildId = str(ctx.guild.id)
+    #     embed = discord.Embed(title="List of pictures on RPB's API", color=0x3acadf)
 
-        pic_list = sorted(pictures[guildId][0])
+    #     pic_list = sorted(pictures[guildId][0])
         
-        if len(pic_list) == 0:
-            await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `/add`!")
+    #     if len(pic_list) == 0:
+    #         await ctx.respond("There are currently no pictures stored on the Bot's database. Try adding pictures by using `/add`!")
 
-        list_of_pictures = ""
-        for picture in pic_list:
-            list_of_pictures += picture + " \n"
+    #     list_of_pictures = ""
+    #     for picture in pic_list:
+    #         list_of_pictures += picture + " \n"
         
-        embed.add_field(
-            name = "Topics",
-            value = list_of_pictures,
-            inline = False
-        )
+    #     embed.add_field(
+    #         name = "Topics",
+    #         value = list_of_pictures,
+    #         inline = False
+    #     )
 
-        embed.set_footer(text="Use b.picture to access these pictures!")
+    #     embed.set_footer(text="Use /picture to access these pictures!")
 
-        await ctx.respond(embed=embed)
+    #     await ctx.respond(embed=embed)
 
 
     # # Command to retrieve and respond the requested picture from the Bot's database
