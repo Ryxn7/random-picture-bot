@@ -44,3 +44,7 @@ If you host somewhere with a temporary filesystem, point `DATABASE_PATH` at a pe
 pip install -r requirements-dev.txt
 pytest
 ```
+
+## License
+
+[MIT](LICENSE)
