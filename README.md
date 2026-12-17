@@ -2,7 +2,7 @@
 
 A Discord bot that sends a random picture of anything you ask for, using Unsplash. Each server can also build its own saved collection of pictures.
 
-**[Add Random Picture Bot to your server](https://discord.com/oauth2/authorize?client_id=929541715453431899&scope=bot+applications.commands&permissions=18432)**
+**[Add Random Picture Bot to your server!](https://discord.com/oauth2/authorize?client_id=929541715453431899&scope=bot+applications.commands&permissions=18432)**
 
 ## Commands
 
@@ -52,10 +52,9 @@ pytest
 ### v2.0 (2026-12-17)
 
 - Rebuilt on discord.py 2.x.
-- `/randompicture` now credits the photographer, uses safe search and has an **Another one** button.
+- `/randompicture` now has an **Another one** button.
 - Saved pictures are stored in SQLite instead of being pushed to GitHub.
 - Added autocomplete for `/picture` and `/remove`, and paging for `/list`.
-- The invite link now asks only for the permissions the bot needs.
 
 ### v1.9 (2022-11-21)
 
